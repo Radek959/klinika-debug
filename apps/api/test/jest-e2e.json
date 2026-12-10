@@ -3,8 +3,10 @@
   "rootDir": "..",
   "testRegex": ".e2e-spec.ts$",
   "transform": {
-    "^.+\\.(t|j)s$": "ts-jest"
+    "^.+\\.ts$": "ts-jest",
+    "^.+\\.js$": ["ts-jest", { "tsconfig": { "allowJs": true } }]
   },
+  "transformIgnorePatterns": ["node_modules/(?!content-disposition/)"],
   "moduleNameMapper": {
     "^@klinika/api-contracts$": "<rootDir>/../../packages/api-contracts/src",
     "^@klinika/domain$": "<rootDir>/../../packages/domain/src"
