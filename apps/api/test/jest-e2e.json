@@ -6,7 +6,9 @@
     "^.+\\.ts$": "ts-jest",
     "^.+\\.js$": ["ts-jest", { "tsconfig": { "allowJs": true } }]
   },
-  "transformIgnorePatterns": ["node_modules/(?!content-disposition/)"],
+  "transformIgnorePatterns": [
+    "node_modules/(?!(?:.*node_modules/)?(?:content-disposition|path-to-regexp)/)"
+  ],
   "moduleNameMapper": {
     "^@klinika/api-contracts$": "<rootDir>/../../packages/api-contracts/src",
     "^@klinika/domain$": "<rootDir>/../../packages/domain/src"
