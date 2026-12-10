@@ -23,6 +23,18 @@ Użyj tego playbooka przy każdej zmianie w `apps/api`, `packages/domain`, `pack
 - `/admin` nie jest częścią publicznego API produktu ani uprawnień `STAFF`.
 - Implementacja musi być zgodna z deploymentem na Hostingerze i ograniczeniami MySQL.
 
+## Testy zależności ESM
+
+`@fastify/static` korzysta z pakietu ESM `content-disposition`. Konfiguracja
+`apps/api/test/jest-e2e.json` przepuszcza ten pakiet przez transformację JavaScript
+w `ts-jest`; pozostałe zależności z `node_modules` pozostają pomijane.
+Test `static-assets.e2e-spec.ts` sprawdza rzeczywiste serwowanie i pobieranie pliku
+przez plugin, bez mockowania zależności i bez bazy danych. Można go uruchomić osobno:
+
+```powershell
+node node_modules/jest/bin/jest.js --config apps/api/test/jest-e2e.json --runInBand --runTestsByPath apps/api/test/static-assets.e2e-spec.ts
+```
+
 ## Checklista
 
 - Czy `workspaceId` pochodzi z sesji i występuje we wszystkich zapytaniach do danych użytkownika?
